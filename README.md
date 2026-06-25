@@ -1,97 +1,16 @@
-# Ethical AI Content Detector - Backend
+# React + Vite
 
-A production-ready, scalable, and secure backend built with the **MERN** stack for AI-powered content detection and humanization.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 🚀 Features
+Currently, two official plugins are available:
 
-*   **Secure Authentication**: JWT-based auth with password hashing (bcrypt).
-*   **AI Integration**: Powered by Google Gemini Pro for high-quality analysis.
-*   **Layered Architecture**: Clean separation of concerns (Controller-Service-Model).
-*   **Comprehensive History**: Stores all user submissions and AI results.
-*   **Security Built-in**: Protection via Helmet, CORS, and Rate Limiting.
-*   **Error Handling**: Centralized global error handling with consistent JSON responses.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🛠️ Tech Stack
+## React Compiler
 
-*   **Runtime**: Node.js
-*   **Framework**: Express.js
-*   **Database**: MongoDB (Mongoose ODM)
-*   **AI SDK**: @google/generative-ai (Gemini)
-*   **Auth**: JSON Web Tokens (JWT) & bcryptjs
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
----
+## Expanding the ESLint configuration
 
-## 📦 Getting Started
-
-### 1. Prerequisites
-*   Node.js (v16+)
-*   MongoDB (Local Compass or Atlas Cloud)
-*   Google Gemini API Key ([Get it here](https://aistudio.google.com/app/apikey))
-
-### 2. Installation
-```bash
-cd backend
-npm install
-```
-
-### 3. Environment Setup
-Create a `.env` file in the `backend` root based on `.env.example`:
-```bash
-cp .env.example .env
-```
-Fill in your `MONGO_URI`, `JWT_SECRET`, and `GEMINI_API_KEY`.
-
-### 4. Running the Server
-**Development Mode (with Nodemon):**
-```bash
-npm run dev
-```
-**Production Mode:**
-```bash
-npm start
-```
-
----
-
-## 🛡️ API Documentation
-
-### Auth Routes (`/api/v1/auth`)
-| Method | Endpoint | Description | Access |
-| :--- | :--- | :--- | :--- |
-| POST | `/register` | Register a new user | Public |
-| POST | `/login` | Login and get JWT | Public |
-| GET | `/me` | Get current user profile | Private |
-
-### Content Routes (`/api/v1/content`)
-| Method | Endpoint | Description | Access |
-| :--- | :--- | :--- | :--- |
-| POST | `/analyze` | Analyze text via Gemini | Private |
-| GET | `/history` | Fetch user's analysis history | Private |
-
----
-
-## 🏗️ Project Structure
-```text
-backend/
-├── src/
-│   ├── config/          # Database connection
-│   ├── controllers/     # Request handlers
-│   ├── models/          # MongoDB schemas
-│   ├── routes/          # API endpoint definitions
-│   ├── middleware/      # Auth & Global error handler
-│   ├── services/        # Gemini API logic
-│   └── app.js           # Express configuration
-└── index.js             # Entry point
-```
-
-## 🔒 Security Measures
-*   **Helmet**: Sets various HTTP headers for security.
-*   **CORS**: Configured for frontend compatibility.
-*   **Rate Limiter**: Prevents brute-force/DDoS on API endpoints.
-*   **Input Validation**: Ensures clean data via schema validation.
-*   **JWT Protection**: All sensitive routes require a Bearer Token.
-
----
-
-## 📝 License
-This project is for educational purposes as part of the Web Technology course.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
